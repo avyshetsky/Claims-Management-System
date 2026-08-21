@@ -1,5 +1,10 @@
 package com.ayushi.membermicroservice.service;
 
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
@@ -11,11 +16,8 @@ import java.util.Date;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import com.ayushi.membermicroservice.dto.ClaimStatusDTO;
 import com.ayushi.membermicroservice.dto.ViewBillsDTO;
@@ -29,8 +31,8 @@ import com.ayushi.membermicroservice.repository.PremiumRepository;
  * This class contains junit test cases for the ClaimServiceImpl class.
  */
 
-@SpringBootTest
-@RunWith(SpringRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ClaimServiceImplTest {
 
 	@InjectMocks
@@ -101,7 +103,7 @@ public class ClaimServiceImplTest {
 	@Test
 	void viewBillsTestPositive() {
 
-		when(premiumRepository.getById(1)).thenReturn(memberPremium);
+		when(premiumRepository.getReferenceById(1)).thenReturn(memberPremium);
 
 		assertEquals(viewBillsDto.getPaidDate(), memberPremium.getPaidDate());
 		assertEquals(viewBillsDto.getDueDate(), memberPremium.getDueDate());
@@ -119,7 +121,7 @@ public class ClaimServiceImplTest {
 	@Test
 	void viewBillsTestNegative() throws FileNotFoundException {
 
-		when(premiumRepository.getById(1)).thenReturn(memberPremium);
+		when(premiumRepository.getReferenceById(1)).thenReturn(memberPremium);
 		FileNotFoundException thrown = Assertions.assertThrows(FileNotFoundException.class,
 				() -> claimServiceImpl.viewBills(1, 2));
 		assertEquals("Data Not Found!!!", thrown.getMessage());

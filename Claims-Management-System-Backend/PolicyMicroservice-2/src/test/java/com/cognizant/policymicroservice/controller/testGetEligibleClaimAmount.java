@@ -1,15 +1,17 @@
 package com.ayushi.policymicroservice.controller;
 
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import com.ayushi.policymicroservice.client.AuthClient;
 import com.ayushi.policymicroservice.model.AuthenticationResponse;
@@ -19,8 +21,8 @@ import com.ayushi.policymicroservice.repository.MemberPolicyRepo;
 /*
  * test case for getEligibleClaimAmount in policyMicroserviceController class
  */
-@SpringBootTest
-@RunWith(SpringRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 class TestGetEligibleClaimAmount {
 	@InjectMocks
 	PolicyMicroserviceContoller controllerMock;

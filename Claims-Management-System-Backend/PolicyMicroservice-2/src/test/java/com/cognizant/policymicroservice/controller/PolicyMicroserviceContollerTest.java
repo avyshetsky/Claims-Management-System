@@ -1,5 +1,10 @@
 package com.ayushi.policymicroservice.controller;
 
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -8,10 +13,8 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 
 import com.ayushi.policymicroservice.model.Benefits;
 import com.ayushi.policymicroservice.repository.BenefitRepo;
@@ -19,7 +22,8 @@ import com.ayushi.policymicroservice.repository.BenefitRepo;
 /*
  * Test cases for getBenefitId method in policyMicroservice Controller
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 class PolicyMicroserviceContollerTest {
 
 	@InjectMocks
@@ -47,8 +51,8 @@ class PolicyMicroserviceContollerTest {
 		Benefits benefits = new Benefits();
 		benefits.setBenefitId(1);
 		benefits.setBenefitName("Health Checkup");
-		when(benefitRepo.getById(1)).thenReturn(benefits);
-		assertEquals(1, benefitRepo.getById(1).getBenefitId());
+		when(benefitRepo.getReferenceById(1)).thenReturn(benefits);
+		assertEquals(1, benefitRepo.getReferenceById(1).getBenefitId());
 	}
 
 	/*

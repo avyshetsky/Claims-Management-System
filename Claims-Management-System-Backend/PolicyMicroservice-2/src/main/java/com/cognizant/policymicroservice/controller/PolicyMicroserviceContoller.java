@@ -19,13 +19,13 @@ import com.ayushi.policymicroservice.repository.ProviderPolicyRepo;
 import com.ayushi.policymicroservice.service.GetEligibleBenefitsService;
 
 import feign.FeignException;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 /* Policy-Microservice Controller for getting claim providers, eligible claim amount and eligible benefits */
 
 @RestController
-@Api(value = "Policy Microservice Controller")
+@Tag(name = "Policy Microservice Controller")
 @CrossOrigin(origins = "http://localhost:4200")
 public class PolicyMicroserviceContoller {
 
@@ -44,7 +44,7 @@ public class PolicyMicroserviceContoller {
 	// To check Token Validity just passing a message as string variable
 	String tokenValidity="Token is either expired or invalid...";
 
-	@ApiOperation(value = "Add New Providers")
+	@Operation(summary = "Add New Providers")
 	@PostMapping("/saveProvider")
 	public ProviderPolicy setProviderPolicy(@RequestBody ProviderPolicy provider) {
 		return providerPolicyRepo.save(provider);
@@ -56,7 +56,7 @@ public class PolicyMicroserviceContoller {
 	 * After that it returns the list of providers
 	 */
 
-	@ApiOperation(value = "List of providers which accepts the claim for particular policy")
+	@Operation(summary = "List of providers which accepts the claim for particular policy")
 	@GetMapping("/getChainOfProviders/{policyId}")
 	public ResponseEntity<?> getChainOfProviders(@PathVariable("policyId") int policyId,
 			@RequestHeader(name = "Authorization", required = true) String token) {
@@ -80,7 +80,7 @@ public class PolicyMicroserviceContoller {
 	 * After that it returns the list of EligibleBenefits
 	 */
 
-	@ApiOperation(value = "List of benefits which can be availed under a particular policy")
+	@Operation(summary = "List of benefits which can be availed under a particular policy")
 	@GetMapping("/getEligibleBenefits/{policyId}/{memberId}")
 	public ResponseEntity<?> getEligibleBenefits(@PathVariable("policyId") int policyId,
 			@PathVariable("memberId") int memberId,
@@ -107,7 +107,7 @@ public class PolicyMicroserviceContoller {
 	 * After that it returns the amount that a member can claim
 	 */
 
-	@ApiOperation(value = "Eligible claim amount that a member can claim")
+	@Operation(summary = "Eligible claim amount that a member can claim")
 	@GetMapping("/getClaimAmount/{policyId}/{memberId}/{benefitId}")
 	public ResponseEntity<?> getEligibleClaimAmount(@PathVariable int policyId, @PathVariable int memberId,
 			@PathVariable int benefitId, @RequestHeader(name = "Authorization", required = true) String token) {

@@ -39,7 +39,7 @@ public class ClaimServiceImpl implements ClaimService {
 	@Override
 	public ClaimStatusDTO getClaimStatus(int claimId, int policyId, int memberId) throws ProviderNotFoundException {
 
-		Claim claim = claimRepo.getById(claimId);
+		Claim claim = claimRepo.getReferenceById(claimId);
 
 		log.debug("claim status={}", claim.getClaimStatus());
 		log.debug("Policy={}", claim.getPolicyId());
