@@ -1,24 +1,32 @@
 package com.ayushi.authorizationService.service;
 
 
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 
 /**
  * This class consists of all security related functions.
  */ 
 @Component
 public class JwtUtil {
-	   private String secretKey = "secretkey";
+	   private final SecretKey secretKey;
+
+	   public JwtUtil(@Value("${jwt.secret}") String secret) {
+		   this.secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+	   }
 	   
 	   /**
 		* @param token
@@ -50,7 +58,7 @@ public class JwtUtil {
 		 * returns extracted all claims
 		 */ 
 	    private Claims extractAllClaims(String token) {
-	        return Jwts.parser().setSigningKey(secretKey).parseClaimsJws(token).getBody();
+	        return Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload();
 	    }
 	    
 	    /**
@@ -69,9 +77,9 @@ public class JwtUtil {
 		 */ 
 	    private String createToken(Map<String, Object> claims, String subject) {
 
-	        return Jwts.builder().setClaims(claims).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))
-	                .setExpiration(new Date(System.currentTimeMillis() + 500 * 60 * 30))
-	                .signWith(SignatureAlgorithm.HS256, secretKey).compact();
+	        return Jwts.builder().claims(claims).subject(subject).issuedAt(new Date(System.currentTimeMillis()))
+	                .expiration(new Date(System.currentTimeMillis() + 500 * 60 * 30))
+	                .signWith(secretKey).compact();
 	    }
 	    
 	    /**
@@ -80,7 +88,7 @@ public class JwtUtil {
 		 */ 
 	    public Boolean validateToken(String token) {
 	    	try {
-				Jwts.parser().setSigningKey(secretKey).parseClaimsJws(token).getBody();
+				Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token);
 				return true;
 			}
 			catch(Exception e) {

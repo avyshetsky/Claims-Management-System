@@ -31,7 +31,7 @@ public class ClaimServiceImpl implements ClaimService {
 
 	@Override
 	public ViewBillsDTO viewBills(int memberId, int policyId) throws FileNotFoundException {
-		MemberPremium premium = premiumRepository.getById(memberId);
+		MemberPremium premium = premiumRepository.getReferenceById(memberId);
 
 		if (premium.getMemberId() == memberId && premium.getPolicyId() == policyId) {
 			viewBillsDto.setPaidDate(premium.getPaidDate());

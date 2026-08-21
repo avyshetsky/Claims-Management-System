@@ -1,5 +1,10 @@
 package com.ayushi.membermicroservice.controller;
 
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -9,13 +14,10 @@ import java.util.Date;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import com.ayushi.membermicroservice.client.AuthClient;
 import com.ayushi.membermicroservice.client.ClaimsClient;
@@ -35,8 +37,8 @@ import com.ayushi.membermicroservice.service.ClaimServiceImpl;
  * 
  */
 
-@SpringBootTest
-@RunWith(SpringRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class MemberPremiumControllerTest {
 
 	@InjectMocks
@@ -122,8 +124,8 @@ public class MemberPremiumControllerTest {
 		ResponseEntity<ClaimStatusDTO> claims = new ResponseEntity<ClaimStatusDTO>(claimdto, HttpStatus.OK);
 		when(authClient.getValidity("token")).thenReturn(response);
 		when(claimsClient.getClaimStatus(1, 1, 1, "token")).thenReturn(claims);
-		assertEquals(claims.getStatusCodeValue(),
-				memberController.getClaimStatus(1, 1, 1, "token").getStatusCodeValue());
+		assertEquals(claims.getStatusCode().value(),
+				memberController.getClaimStatus(1, 1, 1, "token").getStatusCode().value());
 
 	}
 
@@ -143,8 +145,8 @@ public class MemberPremiumControllerTest {
 		when(authClient.getValidity("token")).thenReturn(response);
 		when(claimsClient.submitClaim(1, 1, 1, 1, 201, 10000, 10000, "token")).thenReturn(claims);
 
-		assertEquals(claims.getStatusCodeValue(),
-				memberController.submitClaim(1, 1, 1, 1, 201, 10000, 10000, "token").getStatusCodeValue());
+		assertEquals(claims.getStatusCode().value(),
+				memberController.submitClaim(1, 1, 1, 1, 201, 10000, 10000, "token").getStatusCode().value());
 	}
 
 }

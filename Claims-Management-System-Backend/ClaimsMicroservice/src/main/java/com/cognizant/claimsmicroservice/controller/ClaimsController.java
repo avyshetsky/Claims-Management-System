@@ -16,14 +16,14 @@ import com.ayushi.claimsmicroservice.exception.BenefitsNotFoundException;
 import com.ayushi.claimsmicroservice.exception.ProviderNotFoundException;
 import com.ayushi.claimsmicroservice.service.ClaimService;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
 
 /* This Rest controller contain operations of getting and submitting claim Status */
 
 @Slf4j
-@Api(value = "Claims Controller")
+@Tag(name = "Claims Controller")
 @CrossOrigin(origins = "*")
 @RestController
 public class ClaimsController {
@@ -46,7 +46,7 @@ public class ClaimsController {
 	 * After that it returns the claim status
 	 */
 
-	@ApiOperation(value = "Get Claim Status")
+	@Operation(summary = "Get Claim Status")
 	@GetMapping(value = "/getClaimStatus/{claimId}/{policyId}/{memberId}", produces = "application/json")
 	public ResponseEntity<?> getClaimStatus(@PathVariable int claimId, @PathVariable int policyId,
 			@PathVariable int memberId, @RequestHeader(name = "Authorization", required = true) String token)
@@ -69,7 +69,7 @@ public class ClaimsController {
 	 * get List of provider , benefits and get the claim amount.
 	*/
 	
-	@ApiOperation(value = "Submit Claim")
+	@Operation(summary = "Submit Claim")
 	@PostMapping(value = "/submitClaim/{policyId}/{claimId}/{memberId}/{providerId}/{benefitId}/{totalAmount}/{claimedAmount}", produces = "application/json")
 	public ResponseEntity<?> submitClaim(@PathVariable int policyId, @PathVariable int claimId,
 			@PathVariable int memberId, @PathVariable int providerId, @PathVariable int benefitId,

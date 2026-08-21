@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.5.3</version>
+		<version>3.4.1</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.ayushi</groupId>
@@ -15,10 +15,11 @@
 	<name>MemberMicroservice</name>
 	<description>Member-Microservice</description>
 	<properties>
-		<java.version>11</java.version>
-		<spring-cloud.version>2020.0.4-SNAPSHOT</spring-cloud.version>
-		<!-- <sonar.host.url> http://localhost:9000/ </sonar.host.url> <sonar.login>396860b2855b3a80dfcd8e94db7c5dee7a864e03</sonar.login> 
-			<sonar.projectKey>member</sonar.projectKey> -->
+		<java.version>21</java.version>
+		<spring-cloud.version>2024.0.0</spring-cloud.version>
+		<springdoc.version>2.7.0</springdoc.version>
+		<!-- Sonar credentials are supplied by CI (sonar.token / sonar.host.url), never committed. -->
+		<sonar.projectKey>member-ms</sonar.projectKey>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -56,19 +57,9 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger2</artifactId>
-			<version>2.9.2</version>
-		</dependency>
-		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger-ui</artifactId>
-			<version>2.9.2</version>
-		</dependency>
-		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<scope>test</scope>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
 		</dependency>
 	</dependencies>
 	<dependencyManagement>

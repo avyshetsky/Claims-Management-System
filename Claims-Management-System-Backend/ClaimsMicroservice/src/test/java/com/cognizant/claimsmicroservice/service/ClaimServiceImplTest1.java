@@ -1,6 +1,11 @@
 package com.ayushi.claimsmicroservice.service;
 
-import static org.junit.Assert.assertNotNull;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -9,11 +14,8 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import com.ayushi.claimsmicroservice.client.PolicyClient;
 import com.ayushi.claimsmicroservice.dto.ClaimStatusDTO;
@@ -30,8 +32,8 @@ import lombok.extern.slf4j.Slf4j;
  *
  */
 @Slf4j
-@SpringBootTest
-@RunWith(SpringRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 class ClaimServiceImplTest1 {
 
 	@InjectMocks
@@ -78,7 +80,7 @@ class ClaimServiceImplTest1 {
 
 	@Test
 	void testGetClaimStatus_negative() throws ProviderNotFoundException {
-		when(claimRepoMock.getById(2)).thenReturn(claim);
+		when(claimRepoMock.getReferenceById(2)).thenReturn(claim);
 		ProviderNotFoundException thrown = Assertions.assertThrows(ProviderNotFoundException.class,
 				() -> claimServiceImpl.getClaimStatus(2, 1, 3));
 

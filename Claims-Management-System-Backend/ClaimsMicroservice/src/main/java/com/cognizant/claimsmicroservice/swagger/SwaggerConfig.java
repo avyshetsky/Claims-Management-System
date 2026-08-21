@@ -1,27 +1,24 @@
 package com.ayushi.claimsmicroservice.swagger;
 
-import static springfox.documentation.builders.PathSelectors.regex;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
 
-//	Swagger Documentation
-
-@EnableSwagger2
+/**
+ *
+ * Publishes the OpenAPI description of this service. springdoc serves it at
+ * /v3/api-docs and renders it at /swagger-ui.html.
+ *
+ */
 @Configuration
 public class SwaggerConfig {
+
 	@Bean
-	public Docket productApi() {
-		return new Docket(DocumentationType.SWAGGER_2)
-				.select()
-				.apis(RequestHandlerSelectors.basePackage("com.ayushi.claimsmicroservice.controller"))
-				.paths(regex("/.*")).build();
+	public OpenAPI openApi() {
+		return new OpenAPI().info(new Info().title("Claims Microservice API").version("v1")
+				.description("Claim submission and claim status endpoints of the claims management system."));
 	}
 
-	
 }
